@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>212 IP Subnet Calculator - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="7" fill="#65a30d"/><circle cx="14" cy="48" r="7" fill="#166534"/><circle cx="50" cy="48" r="7" fill="#166534"/><path d="M28 20 L17 42 M36 20 L47 42 M21 48 H43" stroke="#14532d" stroke-width="4" fill="none"/></svg>
+    <div>
+      <p class="kicker">Project 212 <span class="tag">Cybersecurity</span></p>
+      <h1>IP Subnet Calculator</h1>
+      <p class="sub">CIDR math, host ranges, subnet splitting and IPv6 basics.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Planning and learning tool.</strong> It only does address math on values you type; it does not scan or contact any network. For your own network and learning only. Never test other people's systems without written permission.
+  </section>
+
+  <section class="card">
+    <h2>IPv4 subnet</h2>
+    <div class="form">
+      <label>IP address <input id="ipInput" type="text" value="192.168.1.10" spellcheck="false" autocomplete="off"></label>
+      <label>Prefix length (CIDR) <input id="prefixInput" type="number" min="0" max="32" value="24"></label>
+      <label>Netmask <input id="maskInput" type="text" value="255.255.255.0" spellcheck="false" autocomplete="off"></label>
+      <button id="calcBtn" type="button">Calculate</button>
+    </div>
+    <p class="hint">Change the prefix and the netmask follows. Type a valid netmask and the prefix follows. CIDR and netmask are two writings of the same thing.</p>
+    <p id="errorOut" class="error" role="alert"></p>
+    <div id="resultOut"></div>
+    <h3>Binary view</h3>
+    <pre id="binaryOut" class="code">Press Calculate.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Split this subnet</h2>
+    <div class="form">
+      <label>New prefix length <input id="splitPrefixInput" type="number" min="0" max="32" value="26"></label>
+      <label>Or number of subnets wanted <input id="splitCountInput" type="number" min="1" value="4"></label>
+      <button id="splitBtn" type="button">Split subnet</button>
+    </div>
+    <p class="hint">Splitting borrows host bits to make smaller networks. The list shows at most 64 subnets.</p>
+    <p id="splitError" class="error" role="alert"></p>
+    <div id="splitOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>IPv6 basics</h2>
+    <div class="form">
+      <label>IPv6 address <input id="ipv6Input" type="text" value="2001:db8::1" spellcheck="false" autocomplete="off"></label>
+      <button id="ipv6Btn" type="button">Check IPv6</button>
+    </div>
+    <p id="ipv6Error" class="error" role="alert"></p>
+    <div id="ipv6Out"></div>
+    <p class="hint">IPv6 addresses are 128 bits, written as eight groups of hex. A double colon compresses a run of zero groups, and it may appear only once. Common ranges: ::1 loopback, fe80::/10 link-local, fc00::/7 unique local (private), ff00::/8 multicast, 2001:db8::/32 documentation examples.</p>
+  </section>
+
+  <section class="card">
+    <h2>Private address ranges (RFC 1918)</h2>
+    <table>
+      <thead><tr><th>Range</th><th>Size</th><th>Typical use</th></tr></thead>
+      <tbody>
+        <tr><td>10.0.0.0/8</td><td>16,777,216 addresses</td><td>Large private networks</td></tr>
+        <tr><td>172.16.0.0/12</td><td>1,048,576 addresses</td><td>Medium private networks</td></tr>
+        <tr><td>192.168.0.0/16</td><td>65,536 addresses</td><td>Home and small office routers</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Private addresses work inside a local network and are translated by NAT at the router. They are not routed on the public internet.</p>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
